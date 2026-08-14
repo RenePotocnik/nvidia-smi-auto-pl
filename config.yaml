@@ -1,0 +1,28 @@
+# Default/max power limit (watts) — applied when all GPUs are cool
+default_pl: 350
+
+# Minimum power limit (watts) — never goes below this
+min_pl: 150
+
+# Step size in watts for power limit adjustments
+step_watts: 25
+
+# If GPU temp >= temp_limit_critical: step_watts * step_critical_multiplier
+step_critical_multiplier: 2
+
+# Power limit strategy
+# global_mode: true > apply power limit to ALL GPUs
+# global_mode: false > only limit the hot GPU(s)
+global_mode: false
+
+# Temperature thresholds (°C)
+temp_limit: 75
+temp_limit_critical: 80
+temp_hysteresis: 5
+
+# Seconds between temperature checks
+check_interval: 5
+
+# GPU IDs to monitor (empty = all GPUs)
+# Example: gpu_ids: [0, 1, 2, 3, 4]
+gpu_ids: []

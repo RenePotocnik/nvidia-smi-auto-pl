@@ -1,0 +1,19 @@
+[Unit]
+Description=NVIDIA GPU automatic power limit controller
+After=nvidia-persistenced.service
+Wants=nvidia-persistenced.service
+
+[Service]
+Type=simple
+# Adjust the path to wherever you install the script and config.
+ExecStart=/usr/local/bin/nvidia-pl-ctrl.sh /etc/nvidia-pl-ctrl/config.yaml
+Restart=on-failure
+RestartSec=5
+User=root
+# Ensures nvidia-smi -pl calls succeed; power limit changes require root.
+
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target
